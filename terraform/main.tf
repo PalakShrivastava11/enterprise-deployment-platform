@@ -6,6 +6,13 @@ terraform {
       version = "~> 6.0"
     }
   }
+  backend "s3" {
+    bucket       = "enterprise-deployment-terraform-state-bucket"
+    key          = "enterprise-deployment/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
