@@ -5,27 +5,17 @@ An automated application deployment platform that automates the process of testi
 ## Architecture
 
 ```mermaid
-flowchart TB
-    A["GitHub Repository"]
+flowchart LR
+    A["GitHub<br/>Source Code"] --> B["GitHub Actions<br/>CI: Test Application"]
+    B --> C["Docker Hub<br/>Build & Store Image"]
+    C --> D["GitHub Actions<br/>CD: Deploy"]
+    D --> E["AWS OIDC + SSM"]
+    E --> F["AWS EC2<br/>Docker Container"]
+    F --> G["Nginx"]
+    G --> H["Live Application"]
 
-    A --> B["Application CI"]
-    B --> C["Test & Validate"]
-    C --> D["Docker Build & Trivy Scan"]
-    D --> E["Docker Hub"]
-    E --> F["Deployment Workflow"]
-    F --> G["AWS OIDC + SSM"]
-    G --> H["AWS EC2"]
-    H --> I["Docker Container"]
-    I --> J["Nginx"]
-    J --> K["Live Application"]
-
-    A --> L["Terraform CI/CD"]
-    L --> M["Format & Validate"]
-    M --> N["Terraform Plan"]
-    N --> O["GitHub Environment Approval"]
-    O --> P["Terraform Apply"]
-    P <--> Q["AWS S3 Remote State"]
-    P --> R["AWS Infrastructure"]
+    A --> I["Terraform<br/>Infrastructure Automation"]
+    I --> J["AWS Infrastructure"]
 ```
 
 ## Tech Stack
